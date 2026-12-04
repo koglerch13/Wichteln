@@ -1,0 +1,699 @@
+/*
+ * Warm paper, ink outlines, one colour per person.
+ *
+ * Bricolage Grotesque for headings, Figtree for everything else; both are
+ * served from fonts/ because the page's CSP allows nothing from elsewhere.
+ */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/bricolage-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/bricolage-latin-ext-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("fonts/figtree-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #f4ecdf;
+  --card: #fbf7ef;
+  --ink: #2b2724;
+  --muted: #6e6a5e;
+  --line: #d9cdb6;
+  --red: #b8433a;
+  --on-red: #fff8ee;
+  --brand: #1f3b2d;
+  --danger-bg: #f6ded6;
+
+  /* The night of the reveal page, in both schemes. */
+  --forest: #1f3b2d;
+  --on-forest: #f4ecdf;
+  --forest-muted: #c3cfc4;
+
+  /* Person colours. Avatars always carry dark ink, whatever the scheme. */
+  --rose: #e7b9b0;
+  --ochre: #e8c987;
+  --sage: #b9d0b5;
+  --blue: #bccadb;
+  --avatar-ink: #2b2724;
+
+  --display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --text: "Figtree", ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161d19;
+    --card: #1f2823;
+    --ink: #f1e9dc;
+    --muted: #a7a396;
+    --line: #36433b;
+    --red: #e0705f;
+    --on-red: #1a0f0c;
+    --brand: #b9d0b5;
+    --danger-bg: #3a211c;
+    --forest: #142a1f;
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  padding: 0 1.5rem 3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.top,
+main {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+main {
+  position: relative;
+  animation: rise .5s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+h1 {
+  margin: 0 0 .75rem;
+  font: 700 clamp(2.25rem, 10vw, 2.75rem)/1.02 var(--display);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin: 0 0 .375rem;
+  font: 700 1.25rem/1.2 var(--display);
+  letter-spacing: -.01em;
+}
+
+p { margin: 0 0 1rem; }
+
+.lead { color: var(--muted); }
+
+.eyebrow {
+  display: block;
+  margin: 0 0 .375rem;
+  color: var(--red);
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.note {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.center { text-align: center; }
+
+a { color: var(--red); }
+
+small {
+  display: block;
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5rem 0 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  color: var(--brand);
+  font: 700 1.1875rem/1 var(--display);
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+.sprig { width: 42px; height: 26px; }
+.sprig .stem { fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; }
+.sprig .leaves { fill: var(--brand); }
+.sprig .berries { fill: var(--red); }
+
+.lang {
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+
+.lang:hover { color: var(--ink); }
+
+.trees { width: 56px; height: 52px; flex: none; }
+.trees path { stroke: var(--avatar-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.trees .tree-a { fill: var(--sage); }
+.trees .tree-b { fill: var(--ochre); }
+.trees .trunk { fill: var(--avatar-ink); }
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title-row h1 { margin-bottom: .75rem; }
+
+/* ------------------------------------------------------------------ controls */
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+input:focus { outline: none; }
+input::placeholder { color: var(--muted); opacity: .7; }
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .625rem 1.25rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 .9375rem/1.2 var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+
+button:hover,
+.button:hover { background: var(--card); }
+
+button:active,
+.button:active { transform: translateY(1px); }
+
+.primary {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--on-red);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.primary:hover { background: var(--red); filter: brightness(1.07); }
+
+.wide { width: 100%; min-height: 3.625rem; }
+
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+:focus-visible,
+.field:focus-within,
+.row:focus-within {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+input:focus-visible { outline: none; }
+
+/* ------------------------------------------------------------------ create */
+
+.stack {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.field {
+  display: block;
+  padding: .625rem 1rem .75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 1.0625rem;
+  cursor: text;
+}
+
+.field .eyebrow { margin-bottom: .125rem; font-size: .625rem; }
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend { padding: 0; }
+
+.rows {
+  display: grid;
+  gap: .5rem;
+  margin-top: .25rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .375rem .375rem .375rem .375rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+}
+
+.row:nth-child(4n+1) .avatar { background: var(--rose); }
+.row:nth-child(4n+2) .avatar { background: var(--ochre); }
+.row:nth-child(4n+3) .avatar { background: var(--sage); }
+.row:nth-child(4n+4) .avatar { background: var(--blue); }
+
+.remove {
+  flex: none;
+  width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.remove:hover { background: var(--danger-bg); color: var(--red); }
+
+.add {
+  width: 100%;
+  margin-top: .5rem;
+  border: 1.25px dashed var(--muted);
+  border-radius: 999px;
+}
+
+.errors {
+  margin: 1.5rem 0 0;
+  padding: .875rem 1rem;
+  border: 1.5px solid var(--red);
+  border-radius: 14px;
+  background: var(--danger-bg);
+  font-size: .9375rem;
+}
+
+.errors p { margin: 0 0 .25rem; color: var(--red); font-weight: 700; }
+.errors ul { margin: 0; padding-left: 1.25rem; }
+
+/* ------------------------------------------------------------------ avatars */
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--avatar-ink);
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--avatar-ink);
+  font: 700 .875rem/1 var(--display);
+}
+
+.avatar.c0 { background: var(--rose); }
+.avatar.c1 { background: var(--ochre); }
+.avatar.c2 { background: var(--sage); }
+.avatar.c3 { background: var(--blue); }
+
+.avatar.large {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.875rem;
+}
+
+/* ------------------------------------------------------------------ organizer */
+
+.link-field { display: grid; gap: .5rem; }
+
+.lead + .link-field { margin-top: 1.25rem; }
+
+.link-head {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.link-head .eyebrow { margin: 0; }
+
+.share {
+  display: flex;
+  gap: .5rem;
+}
+
+.share input {
+  flex: 1;
+  padding: .625rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--muted);
+  font: 400 .8125rem/1.4 var(--mono);
+}
+
+.share input:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+
+.share button { flex: none; }
+
+.card {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.card .share input { background: var(--paper); }
+
+.links {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+
+.card .actions { margin: 1.25rem 0 0; }
+
+/* ------------------------------------------------------------------ pick */
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+
+.person {
+  position: relative;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1rem .5rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  transition: background-color .15s ease, border-color .15s ease, transform .2s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.person .avatar {
+  width: 3.875rem;
+  height: 3.875rem;
+  font-size: 1.625rem;
+}
+
+.person .name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.person:hover,
+.person:focus-visible {
+  border-color: var(--ink);
+  background: var(--forest);
+  color: var(--on-forest);
+  transform: rotate(-2.5deg);
+}
+
+/* The starburst: "me" on the hovered name, "psst" on the reveal. */
+.sticker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--avatar-ink);
+  font: 700 .875rem/1 var(--display);
+}
+
+.sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sticker path { fill: var(--ochre); stroke: var(--avatar-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.sticker span { position: relative; }
+
+.person .sticker {
+  top: -1rem;
+  right: -.625rem;
+  opacity: 0;
+  transform: scale(.5) rotate(-20deg);
+  transition: opacity .15s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.person:hover .sticker,
+.person:focus-visible .sticker {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------------------------------------------ reveal */
+
+body.night {
+  background: var(--forest);
+  color: var(--on-forest);
+  overflow-x: hidden;
+}
+
+/* The card has its own entrance; main's would also turn it into the
+   containing block of the fixed confetti. */
+.night main { animation: none; }
+
+.night .brand { color: var(--on-forest); }
+.night .sprig .stem { stroke: var(--sage); }
+.night .sprig .leaves { fill: var(--sage); }
+.night .sprig .berries { fill: var(--rose); }
+.night .lang { color: var(--forest-muted); }
+.night .lang:hover { color: var(--on-forest); }
+.night .eyebrow { color: var(--ochre); }
+.night .note { color: var(--forest-muted); }
+
+.reveal-head { text-align: center; }
+
+.reveal-lead {
+  margin: 0;
+  font: 700 clamp(1.625rem, 7.5vw, 1.875rem)/1.12 var(--display);
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+
+.gift {
+  position: relative;
+  margin: 3rem .5rem 2.5rem;
+  padding: 1.5rem 1rem 1.75rem;
+  border-radius: 26px;
+  background: #fbf7ef;
+  text-align: center;
+  transform: rotate(-2deg);
+  animation: pop .7s .15s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+
+.gift .avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto .75rem;
+  font-size: 1.5rem;
+}
+
+.reveal {
+  margin: 0;
+  color: #b8433a;
+  font: 700 clamp(2.75rem, 15vw, 4rem)/1.05 var(--display);
+  letter-spacing: -.03em;
+  overflow-wrap: anywhere;
+}
+
+.gift .sticker {
+  top: -1.75rem;
+  right: -.75rem;
+  width: 4.375rem;
+  height: 4.375rem;
+  font-size: 1rem;
+  animation: pop .5s .6s cubic-bezier(.3, 1.8, .5, 1) both;
+}
+
+main > .trees {
+  display: block;
+  margin: 3rem auto 0;
+}
+
+/* Behind everything, and only along the edges, so it never sits on text. */
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  width: 18px;
+  height: 8px;
+  border-radius: 3px;
+  animation: drift 6s ease-in-out infinite alternate;
+}
+
+.confetti i:nth-child(odd) { width: 13px; height: 13px; border-radius: 50%; }
+.confetti i:nth-child(1) { top: 12%; left: 5%;  background: var(--ochre); rotate: 20deg; }
+.confetti i:nth-child(2) { top: 9%;  left: 90%; background: var(--rose); }
+.confetti i:nth-child(3) { top: 30%; left: 93%; background: var(--sage); rotate: -30deg; }
+.confetti i:nth-child(4) { top: 38%; left: 3%;  background: var(--blue); rotate: 50deg; }
+.confetti i:nth-child(5) { top: 80%; left: 8%;  background: var(--rose); }
+.confetti i:nth-child(6) { top: 70%; left: 92%; background: var(--ochre); rotate: 35deg; }
+.confetti i:nth-child(7) { top: 90%; left: 84%; background: var(--sage); }
+.confetti i:nth-child(8) { top: 24%; left: 7%;  background: var(--rose); rotate: -15deg; animation-delay: -3s; }
+
+/* ------------------------------------------------------------------ about */
+
+.about {
+  margin-top: 3.5rem;
+}
+
+.about + .about { margin-top: 2.5rem; }
+
+.about h2 { margin-bottom: 1rem; font-size: 1.5rem; }
+
+h3 {
+  margin: 0 0 .125rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: .875rem;
+}
+
+.steps p { margin: 0; color: var(--muted); }
+
+.faq {
+  border-top: 1px solid var(--line);
+}
+
+.faq details { border-bottom: 1px solid var(--line); }
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .875rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  color: var(--red);
+  font: 700 1.25rem/1 var(--display);
+  transition: transform .2s ease;
+}
+
+.faq details[open] summary::after { transform: rotate(45deg); }
+
+.faq details p { margin: -.25rem 0 1rem; color: var(--muted); }
+
+/* ------------------------------------------------------------------ misc */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* On phones the link gets its own line, with copy and share side by side
+   underneath; whichever is there fills the row. */
+@media (max-width: 30rem) {
+  .card .share { flex-wrap: wrap; }
+  .card .share input { flex-basis: 100%; }
+  .card .share button { flex: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.6) rotate(-8deg); }
+}
+
+@keyframes drift {
+  to { translate: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .gift,
+  .gift .sticker,
+  .confetti i { animation: none; }
+  .person { transition: none; }
+}
